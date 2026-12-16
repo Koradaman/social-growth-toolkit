@@ -1,18 +1,27 @@
-print("============================")
-print("   SOCIAL GROWTH TOOLKIT")
-print("============================")
+print("==============================")
+print("     SOCIAL GROWTH TOOLKIT")
+print("==============================")
 
-platforms = [
-    "Instagram",
-    "TikTok",
-    "Facebook",
-    "YouTube"
-]
+def calculate_engagement(followers, likes, comments):
+    if followers <= 0:
+        print("Followers must be greater than zero.")
+        return
 
-print("\nWelcome to your toolkit!")
-print("\nAvailable platforms:")
+    engagement = ((likes + comments) / followers) * 100
 
-for platform in platforms:
-    print("- " + platform)
+    print("\n----- ANALYTICS REPORT -----")
+    print("Followers:", followers)
+    print("Likes:", likes)
+    print("Comments:", comments)
+    print("Engagement rate:", round(engagement, 2), "%")
 
-print("\nYour journey starts here!")
+
+platform = input("Enter platform: ")
+followers = int(input("Number of followers: "))
+likes = int(input("Number of likes: "))
+comments = int(input("Number of comments: "))
+
+print("\nPlatform:", platform)
+calculate_engagement(followers, likes, comments)
+
+print("\nThank you for using our toolkit!")
